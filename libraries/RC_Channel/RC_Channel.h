@@ -295,8 +295,10 @@ public:
         SCRIPTING_7 =        306,
         SCRIPTING_8 =        307,
 
+        CUSTOM_MESSAGE = 317,
         // this must be higher than any aux function above
-        AUX_FUNCTION_MAX =   308,
+        AUX_FUNCTION_MAX =   318,
+
     };
 
     // auxiliary switch handling (n.b.: we store this as 2-bits!):

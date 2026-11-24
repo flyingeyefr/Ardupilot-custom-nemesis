@@ -76,6 +76,9 @@ void Copter::fence_check()
                             set_mode(Mode::Number::LAND, ModeReason::FENCE_BREACHED);
                         }
                         break;
+                    case AC_FENCE_ACTION_TURN_OFF:
+                        copter.arming.disarm(AP_Arming::Method::FENCEBREACH);
+                        break;
                     }
                 }
             }
