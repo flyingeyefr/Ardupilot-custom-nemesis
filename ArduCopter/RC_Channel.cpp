@@ -199,6 +199,7 @@ bool RC_Channel_Copter::do_aux_function(const AUX_FUNC ch_option, const AuxSwitc
             copter.set_simple_mode(newmode);
             break;
         }
+        
 
 #if MODE_RTL_ENABLED
         case AUX_FUNC::RTL:
@@ -665,6 +666,12 @@ bool RC_Channel_Copter::do_aux_function(const AUX_FUNC ch_option, const AuxSwitc
 #endif
     case AUX_FUNC::TRANSMITTER_TUNING:
         // do nothing, used in tuning.cpp for transmitter based tuning
+        break;
+
+    case AUX_FUNC::CUSTOM_MODE:
+        if (ch_flag == AuxSwitchPos::HIGH) {
+        return copter.set_mode(Mode::Number::CUSTOM, ModeReason::RC_COMMAND);
+        }
         break;
 
     default:
