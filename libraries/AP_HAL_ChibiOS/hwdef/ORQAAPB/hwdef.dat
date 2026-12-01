@@ -233,16 +233,16 @@ define AP_NOTIFY_NEOPIXEL_ENABLED 0
 define AP_AIRSPEED_ENABLED 0
 define AP_RPM_ENABLED 0
 
-# --- Modes de vol (gardés : Acro, Stabilize, AltHold, Loiter, Land, RTL, AutoTune, Custom)
-define MODE_AUTO_ENABLED 0
+# --- Modes de vol (gardés : Acro, Stabilize, AltHold, Loiter, Land, RTL, AutoTune, Custom) + Auto Circle and guided needed for compilation
 define AC_PAYLOAD_PLACE_ENABLED 0
 define AP_MISSION_NAV_PAYLOAD_PLACE_ENABLED 0
-define MODE_GUIDED_ENABLED 0
 define MODE_GUIDED_NOGPS_ENABLED 0
 define MODE_POSHOLD_ENABLED 0
-define MODE_CIRCLE_ENABLED 0
 define MODE_BRAKE_ENABLED 0
 define MODE_FLIP_ENABLED 0
+#define MODE_AUTO_ENABLED 0 //needed for GCS_MAVLink_Copter.cpp should be corrected
+#define MODE_CIRCLE_ENABLED 0//needed for mode auto
+#define MODE_GUIDED_ENABLED 0 //needed for mode auto
 
 # --- Cadres autres que le quad
 define AP_MOTORS_FRAME_HEXA_ENABLED 0
@@ -339,20 +339,14 @@ define AP_PICCOLOCAN_ENABLED 0
 define HAL_OSD_SIDEBAR_ENABLE 0
 define HAL_PLUSCODE_ENABLE 0
 define OSD_PARAM_ENABLED 0
-
-# --- À confirmer : retirer le # en début de ligne pour désactiver
-# define AP_VIDEOTX_ENABLED 0
-# define HAL_RALLY_ENABLED 0
-# define HAL_ADSB_ENABLED 0
-# define AP_OAPATHPLANNER_ENABLED 0
+define AP_VIDEOTX_ENABLED 0
+define HAL_RALLY_ENABLED 0
+define HAL_ADSB_ENABLED 0
+define AP_OAPATHPLANNER_ENABLED 0
 
 #allow block logging
 define HAL_LOGGING_DATAFLASH_ENABLED 1
 
 
 
-#env DEFAULT_PARAMETERS /home/jeremy/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/ORQAAPB/defaults.param
-#ROMFS_WILDCARD /home/jeremy/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/ORQAAPB/defaults.param
 
-# Embarquer le fichier physique dans le système virtuel du drone
-#ROMFS scripts/custom_failsafe.lua scripts/custom_failsafe.lua
