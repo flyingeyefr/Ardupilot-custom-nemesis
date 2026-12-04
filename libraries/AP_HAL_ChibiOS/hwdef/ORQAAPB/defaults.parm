@@ -1,6 +1,7 @@
 # Nemesis ORQA MRK-10 : paramètres par défaut embarqués dans le firmware (hwdef ORQAAPB)
 # Source : ORQA MRK-10 nemesis V5.4.param + réglages carte (GPS1_TYPE, GPS_HDOP_GOOD, SERIAL7_BAUD)
 # Version allégée : seuls les paramètres dont la valeur diffère du défaut ArduCopter 4.7.0 / hwdef ORQAAPB sont conservés.
+# PID position/vitesse : réglage V5.2 (ArduCopter 4.6) converti aux noms et unités 4.7.
 # Calibrations à faire sur chaque drone : accéléromètres (+ niveau), compas et radio.
 GPS1_TYPE,2
 GPS_HDOP_GOOD,250
@@ -49,10 +50,11 @@ FFT_THR_REF,0.01
 FFT_WINDOW_OLAP,0.75
 FFT_WINDOW_SIZE,64
 FLTMODE1,1
-FLTMODE6,5
+FLTMODE6,16
 FLTMODE_CH,9
 FRAME_CLASS,1
 FRAME_TYPE,18
+FS_EKF_ACTION,0
 FS_GCS_TIMEOUT,3
 FS_OPTIONS,0
 FS_THR_ENABLE,8
@@ -68,7 +70,7 @@ INS_HNTC2_MODE,4
 INS_HNTC2_REF,1
 INS_HNTCH_BW,20
 INS_HNTCH_ENABLE,1
-INS_HNTCH_HMNCS,3
+INS_HNTCH_HMNCS,1
 INS_HNTCH_MODE,3
 INS_HNTCH_OPTS,2
 INS_HNTCH_REF,1
@@ -97,8 +99,15 @@ OSD_OPTIONS,0
 OSD_TYPE,5
 OSD_W_BATVOLT,21
 OSD_W_RSSI,50
-RC13_OPTION,65
-RC11_OPTION,318
+PSC_D_ACC_I,0.04
+PSC_D_ACC_P,0.02
+PSC_D_VEL_P,4
+PSC_NE_POS_P,0.7
+PSC_NE_VEL_D,0
+PSC_NE_VEL_I,0.75
+PSC_NE_VEL_P,1.5
+RC10_OPTION,318
+RC11_OPTION,65
 RC12_OPTION,317
 RC2_REVERSED,1
 RC5_OPTION,154

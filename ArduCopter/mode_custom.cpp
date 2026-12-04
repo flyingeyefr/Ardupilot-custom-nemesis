@@ -5,14 +5,14 @@
 
   Entrée : CH10 en position haute (RC10_OPTION = 318) ou failsafe radio (FS_THR_ENABLE = 8).
   Vol : freinage horizontal, montée de 30 m, coupure des moteurs 60 s après l'entrée.
-  Sortie : radio valide et CH10 hors position haute, retour en LOITER,
-           ou en ALT_HOLD si LOITER est refusé (position insuffisante),
-           STABILIZE en dernier secours.
+  Sortie : radio valide et CH10 hors position haute, retour en POSHOLD,
+           ou en ALT_HOLD si POSHOLD est refusé (position insuffisante).
+           POSHOLD exige MODE_POSHOLD_ENABLED à 1 dans le hwdef.
 
   Règle à respecter : dans la boucle où le mode demande un changement de mode,
   les contrôleurs doivent tourner normalement avant l'appel à set_mode().
   AC_PosControl considère le contrôleur vertical actif s'il a tourné à la boucle
-  précédente (D_is_active). Si une boucle est sautée, LOITER le reprend sans
+  précédente (D_is_active). Si une boucle est sautée, POSHOLD le reprend sans
   l'initialiser et D_update_controller() lève INTERNAL_ERROR(flow_of_control)
   à la ligne 1082 de AC_PosControl.cpp. L'erreur reste mémorisée, seul un
   redémarrage l'efface, et elle bloque l'armement. Le changement de mode se
@@ -126,7 +126,7 @@ bool ModeCustom::exit_requested() const
     return chan->get_aux_switch_pos() != RC_Channel::AuxSwitchPos::HIGH;
 }
 
-// retour au pilote : LOITER, sinon ALT_HOLD, sinon STABILIZE
+// retour au pilote : POSHOLD, sinon ALT_HOLD
 void ModeCustom::exit_to_pilot_mode()
 {
     // une tentative par seconde au maximum si tous les modes sont refusés,
@@ -137,13 +137,11 @@ void ModeCustom::exit_to_pilot_mode()
     }
     last_exit_attempt_ms = now_ms;
 
-    // sans position, set_mode() refuse LOITER avec le message
-    // "Mode change to Loiter failed: requires position" et un bip d'échec
-    if (copter.set_mode(Mode::Number::LOITER, ModeReason::RADIO_FAILSAFE_RECOVERY)) {
+    // sans position, set_mode() refuse POSHOLD avec le message
+    // "Mode change to Position Hold failed: requires position" et un bip d'échec
+    if (copter.set_mode(Mode::Number::POSHOLD, ModeReason::RADIO_FAILSAFE_RECOVERY)) {
         return;
     }
     // ALT_HOLD n'exige pas de position, seulement l'altitude (baro)
     copter.set_mode(Mode::Number::ALT_HOLD, ModeReason::RADIO_FAILSAFE_RECOVERY);
-   
-
 }

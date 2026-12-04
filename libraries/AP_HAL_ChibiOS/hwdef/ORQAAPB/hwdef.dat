@@ -237,7 +237,8 @@ define AP_RPM_ENABLED 0
 define AC_PAYLOAD_PLACE_ENABLED 0
 define AP_MISSION_NAV_PAYLOAD_PLACE_ENABLED 0
 define MODE_GUIDED_NOGPS_ENABLED 0
-define MODE_POSHOLD_ENABLED 0
+# PosHold : mode de sortie du mode Custom (mode_custom.cpp)
+define MODE_POSHOLD_ENABLED 1
 define MODE_BRAKE_ENABLED 0
 define MODE_FLIP_ENABLED 0
 #define MODE_AUTO_ENABLED 0 //needed for GCS_MAVLink_Copter.cpp should be corrected
