@@ -6,7 +6,7 @@
 
 #include "ap_version.h"
 
-#define THISFIRMWARE "ArduCopter V4.7.3 - Nemesis V1.1.0"
+#define THISFIRMWARE "ArduCopter V4.7.3 - Nemesis V1.1.2"
 
 // the following line is parsed by the autotest scripts
 #define FIRMWARE_VERSION 4,7,3,FIRMWARE_VERSION_TYPE_OFFICIAL
