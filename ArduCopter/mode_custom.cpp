@@ -22,25 +22,26 @@
 bool ModeCustom::init(bool ignore_checks)
 {
     if (copter.position_ok()) {
-        pos_control->NE_set_max_speed_accel_m(pos_control->get_vel_estimate_NED_ms().xy().length(), BRAKE_MODE_DECEL_RATE_MSS);
-        pos_control->NE_set_correction_speed_accel_m(pos_control->get_vel_estimate_NED_ms().xy().length(), BRAKE_MODE_DECEL_RATE_MSS);
+        const float speed_cms = inertial_nav.get_velocity_neu_cms().xy().length();
+        pos_control->set_max_speed_accel_xy(speed_cms, BRAKE_MODE_DECEL_RATE);
+        pos_control->set_correction_speed_accel_xy(speed_cms, BRAKE_MODE_DECEL_RATE);
 
-        if (!pos_control->NE_is_active()) {
-            pos_control->NE_init_controller();
+        if (!pos_control->is_active_xy()) {
+            pos_control->init_xy_controller();
         }
     }
 
-    pos_control->D_set_max_speed_accel_m(BRAKE_MODE_SPEED_Z_MS, BRAKE_MODE_SPEED_Z_MS, BRAKE_MODE_DECEL_RATE_MSS);
-    pos_control->D_set_correction_speed_accel_m(BRAKE_MODE_SPEED_Z_MS, BRAKE_MODE_SPEED_Z_MS, BRAKE_MODE_DECEL_RATE_MSS);
+    pos_control->set_max_speed_accel_z(BRAKE_MODE_SPEED_Z, BRAKE_MODE_SPEED_Z, BRAKE_MODE_DECEL_RATE);
+    pos_control->set_correction_speed_accel_z(BRAKE_MODE_SPEED_Z, BRAKE_MODE_SPEED_Z, BRAKE_MODE_DECEL_RATE);
 
-    if (!pos_control->D_is_active()) {
-        pos_control->D_init_controller();
+    if (!pos_control->is_active_z()) {
+        pos_control->init_z_controller();
     }
 
     fs_start_time_ms = AP_HAL::millis();
     last_exit_attempt_ms = 0;
 
-    target_alt_m = pos_control->get_pos_estimate_U_m() + 30.0f;
+    target_alt_cm = inertial_nav.get_position_z_up_cm() + 3000.0f;
 
     return true;
 }
@@ -63,7 +64,7 @@ void ModeCustom::run()
         make_safe_ground_handling(true);
         if (motors->get_spool_state() == AP_Motors::SpoolState::THROTTLE_UNLIMITED) {
             set_land_complete(false);
-            pos_control->D_init_controller();
+            pos_control->init_z_controller();
         }
     } else {
         motors->set_desired_spool_state(AP_Motors::DesiredSpoolState::THROTTLE_UNLIMITED);
@@ -73,32 +74,32 @@ void ModeCustom::run()
 
         // freinage puis maintien horizontal si la position est fiable
         if (copter.position_ok()) {
-            if (!pos_control->NE_is_active()) {
-                pos_control->NE_init_controller();
+            if (!pos_control->is_active_xy()) {
+                pos_control->init_xy_controller();
             }
             Vector2f target_vel_xy(0.0f, 0.0f);
             Vector2f target_accel_xy(0.0f, 0.0f);
-            pos_control->input_vel_accel_NE_cm(target_vel_xy, target_accel_xy);
-            pos_control->NE_update_controller();
+            pos_control->input_vel_accel_xy(target_vel_xy, target_accel_xy);
+            pos_control->update_xy_controller();
 
             target_roll_cd = pos_control->get_roll_cd();
             target_pitch_cd = pos_control->get_pitch_cd();
         }
 
-        // montée vers target_alt_m puis maintien à +/- 1 m
-        const float current_alt_m = pos_control->get_pos_estimate_U_m();
+        // montée vers target_alt_cm puis maintien à +/- 1 m
+        const float current_alt_cm = inertial_nav.get_position_z_up_cm();
         float target_climb_speed_cms = 0.0f;
 
-        if (current_alt_m < (target_alt_m - 1.0f)) {
+        if (current_alt_cm < (target_alt_cm - 100.0f)) {
             target_climb_speed_cms = 150.0f;
-        } else if (current_alt_m > (target_alt_m + 1.0f)) {
+        } else if (current_alt_cm > (target_alt_cm + 100.0f)) {
             target_climb_speed_cms = -80.0f;
         }
 
-        pos_control->D_set_pos_target_from_climb_rate_cms(target_climb_speed_cms);
-        pos_control->D_update_controller();
+        pos_control->set_pos_target_z_from_climb_rate_cm(target_climb_speed_cms);
+        pos_control->update_z_controller();
 
-        attitude_control->input_euler_angle_roll_pitch_euler_rate_yaw_cd(target_roll_cd, target_pitch_cd, 0.0f);
+        attitude_control->input_euler_angle_roll_pitch_euler_rate_yaw(target_roll_cd, target_pitch_cd, 0.0f);
     }
 
     // changement de mode en dernier, après la mise à jour des contrôleurs de cette boucle

@@ -1622,13 +1622,12 @@ public:
     bool init(bool ignore_checks) override;
     void run() override;
 
-    bool requires_position() const override { return false; }
+    bool requires_GPS() const override { return false; }
     bool has_manual_throttle() const override { return false; }
     // armement refusé en Custom : "Arm: Custom mode not armable"
     bool allows_arming(AP_Arming::Method method) const override { return false; };
     bool is_autopilot() const override { return false; }
     bool allows_save_trim() const override { return false; }
-    bool allows_auto_trim() const override { return false; }
     bool allows_autotune() const override { return false; }
     bool allows_flip() const override { return false; }
     bool allows_entry_in_rc_failsafe() const override { return true; }
@@ -1644,7 +1643,7 @@ public:
 
     uint32_t fs_start_time_ms;
     uint32_t last_exit_attempt_ms;
-    float target_alt_m;
+    float target_alt_cm;
 };
 
 
