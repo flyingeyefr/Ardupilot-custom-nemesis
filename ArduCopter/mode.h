@@ -1630,7 +1630,6 @@ public:
     bool allows_save_trim() const override { return false; }
     bool allows_autotune() const override { return false; }
     bool allows_flip() const override { return false; }
-    bool allows_entry_in_rc_failsafe() const override { return true; }
 
     protected:
 
